@@ -1,0 +1,15 @@
+# ambiente Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# dataset EuroSAT (baixado automaticamente pelo torchvision ao rodar o notebook)
+**/data/eurosat/
+
+# pesos de modelos salvos
+*.pt
+*.pth
+
+# segredos
+.env
