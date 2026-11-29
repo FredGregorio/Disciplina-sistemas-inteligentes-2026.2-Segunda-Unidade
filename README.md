@@ -6,8 +6,6 @@ Multidisciplinar de Pau dos Ferros), semestre **2026.2**.
 **Discente:** Frederico Gregório Emidio Santos Ferreira\
 **Docente:** Pedro Thiago Valério de Souza
 
-Os projetos da primeira unidade estão no repositório
-[Disciplina-sistemas-inteligentes-2026.2](https://github.com/FredGregorio/Disciplina-sistemas-inteligentes-2026.2).
 
 ## Projetos - Unidade 2
 
