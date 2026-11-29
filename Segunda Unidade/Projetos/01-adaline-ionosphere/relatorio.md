@@ -26,21 +26,21 @@ Ionosphere, com 351 amostras e 34 atributos contínuos ([`data/ionosphere.data`]
 
 O Adaline minimiza o erro quadrático médio da saída linear $u = \mathbf{w}^T\mathbf{x}$ (com a entrada $x_0 = -1$
 associada ao limiar). Chamando de $\mathbf{R} = E[\mathbf{x}\mathbf{x}^T]$ a matriz de autocorrelação das entradas
-e de $\mathbf{p} = E[d\,\mathbf{x}]$:
+e de $\mathbf{p} = E[d\mathbf{x}]$:
 
-$$E(\mathbf{w}) = \tfrac{1}{2}E\left[(d - \mathbf{w}^T\mathbf{x})^2\right] = \tfrac{1}{2}E[d^2] - \mathbf{p}^T\mathbf{w} + \tfrac{1}{2}\mathbf{w}^T\mathbf{R}\,\mathbf{w}
-\qquad \nabla E = \mathbf{R}\mathbf{w} - \mathbf{p} \qquad \mathbf{w}^* = \mathbf{R}^{-1}\mathbf{p}$$
+$$E(\mathbf{w}) = \tfrac{1}{2}E\left[(d - \mathbf{w}^T\mathbf{x})^2\right] = \tfrac{1}{2}E[d^2] - \mathbf{p}^T\mathbf{w} + \tfrac{1}{2}\mathbf{w}^T\mathbf{R}\mathbf{w}
+\qquad \nabla E = \mathbf{R}\mathbf{w} - \mathbf{p} \qquad \mathbf{w}^{\ast} = \mathbf{R}^{-1}\mathbf{p}$$
 
 A regra Delta é a descida do gradiente nessa superfície quadrática. Na forma em lote,
-$\mathbf{w}(t+1) = \mathbf{w}(t) - \eta(\mathbf{R}\mathbf{w}(t) - \mathbf{p})$. Subtraindo $\mathbf{w}^*$ dos dois
-lados, o erro dos pesos $\mathbf{v} = \mathbf{w} - \mathbf{w}^*$ evolui como
+$\mathbf{w}(t+1) = \mathbf{w}(t) - \eta(\mathbf{R}\mathbf{w}(t) - \mathbf{p})$. Subtraindo $\mathbf{w}^{\ast}$ dos dois
+lados, o erro dos pesos $\mathbf{v} = \mathbf{w} - \mathbf{w}^{\ast}$ evolui como
 
-$$\mathbf{v}(t+1) = (\mathbf{I} - \eta\mathbf{R})\,\mathbf{v}(t).$$
+$$\mathbf{v}(t+1) = (\mathbf{I} - \eta\mathbf{R})\mathbf{v}(t).$$
 
 Como $\mathbf{R}$ é simétrica, $\mathbf{R} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^T$, e cada componente de
 $\mathbf{v}$ na base dos autovetores evolui de forma independente:
 
-$$v'_i(t) = (1 - \eta\lambda_i)^t\,v'_i(0) \quad\Longrightarrow\quad \text{estável} \iff |1 - \eta\lambda_i| < 1 \;\;\forall i \iff 0 < \eta < \frac{2}{\lambda_{max}}.$$
+$$v'_i(t) = (1 - \eta\lambda_i)^tv'_i(0) \quad\Longrightarrow\quad \text{estável} \iff |1 - \eta\lambda_i| \lt 1 \quad \forall i \iff 0 \lt \eta \lt \frac{2}{\lambda_{max}}.$$
 
 Além disso, a direção mais lenta converge com constante de tempo $\tau \approx 1/(\eta\lambda_{min})$; como $\eta$ é
 limitado por $2/\lambda_{max}$, o tempo de convergência cresce com o número de condicionamento
@@ -56,9 +56,9 @@ originais; a média nula ainda desacopla o limiar ($x_0 = -1$) dos demais pesos.
 ser conhecida de antemão e a superfície de erro fica mais "redonda" (menor $\kappa$).
 
 O treinamento aqui é amostra a amostra (regra Delta online). Após a atualização com a amostra $k$, o erro nessa
-mesma amostra vira $e_k^{+} = (1 - \eta\lVert\mathbf{x}_k\rVert^2)\,e_k$, então cada atualização só é estável se
-$0 < \eta < 2/\lVert\mathbf{x}_k\rVert^2$. Com z-score, $E[\lVert\mathbf{x}\rVert^2] = n + 1 = 34$ (33 atributos
-mais o $x_0$), o que dá $\eta < 2/34 \approx 0{,}059$ em média.
+mesma amostra vira $e_k^{+} = (1 - \eta\lVert\mathbf{x}_k\rVert^2)e_k$, então cada atualização só é estável se
+$0 \lt \eta \lt 2/\lVert\mathbf{x}_k\rVert^2$. Com z-score, $E[\lVert\mathbf{x}\rVert^2] = n + 1 = 34$ (33 atributos
+mais o $x_0$), o que dá $\eta \lt 2/34 \approx 0{,}059$ em média.
 
 Valores calculados no conjunto de treino:
 
@@ -78,8 +78,8 @@ entre convergir e divergir. Os limites da tabela também explicam o resultado da
 Implementação em NumPy (classe `Adaline`), seguindo a convenção do notebook da disciplina:
 
 - entrada de limiar $x_0 = -1$ (o peso $w_0$ é o limiar);
-- pesos iniciais pequenos, sorteados de $N(0;\,0{,}1^2)$;
-- atualização amostra a amostra pela regra Delta, $\mathbf{w} \leftarrow \mathbf{w} + \eta\,(d - u)\,\mathbf{x}$,
+- pesos iniciais pequenos, sorteados de uma distribuição normal com média 0 e desvio 0,1;
+- atualização amostra a amostra pela regra Delta, $\mathbf{w} \leftarrow \mathbf{w} + \eta(d - u)\mathbf{x}$,
   com as amostras embaralhadas a cada época;
 - função de perda: EQM no conjunto de treino ao fim de cada época (a época 0 é a perda com os pesos iniciais);
 - N = 200 épocas para todas as taxas. A mesma semente faz todos os treinos começarem com os mesmos pesos e verem
