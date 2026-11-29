@@ -4,8 +4,8 @@ Fonte usada: https://www.kaggle.com/datasets/hassan06/nslkdd (link do enunciado)
 Página original: https://www.unb.ca/cic/datasets/nsl.html
 
 Arquivos:
-- KDDTrain+.txt: 125.973 conexões (67.343 normais e 58.630 ataques de 23 tipos)
-- KDDTest+.txt:   22.544 conexões (9.711 normais e 12.833 ataques de 38 tipos,
+- KDDTrain+.txt: 125.973 conexões (67.343 normais e 58.630 ataques de 22 tipos)
+- KDDTest+.txt:   22.544 conexões (9.711 normais e 12.833 ataques de 37 tipos,
                   17 deles ausentes do treino)
 
 Cada linha tem 43 campos separados por vírgula e sem cabeçalho: 41 atributos
